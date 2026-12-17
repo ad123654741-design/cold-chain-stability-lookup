@@ -1540,6 +1540,10 @@
       transform: translateY(0);
     }
 
+    .btn-close-exc {
+      display: none;
+    }
+
     /* ---------------- Responsive ---------------- */
     @media (max-width: 1024px) {
       .kpi-grid {
@@ -1553,27 +1557,440 @@
       }
     }
 
-    @media (max-width: 680px) {
+    /* ---------------- Mobile Optimization (<= 768px ONLY; Desktop Untouched) ---------------- */
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: hidden;
+      }
+
       .container {
         padding: 0 12px;
       }
+
+      /* Compact Masthead so content starts above the fold */
+      .masthead-inner {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 10px;
+      }
+
+      .brand-block {
+        width: 100%;
+        gap: 4px;
+      }
+
+      .brand-eyebrow {
+        display: none;
+      }
+
+      .brand-eyebrow-row {
+        order: 2;
+        gap: 6px;
+      }
+
       .brand-title {
+        order: 1;
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .brand-sub-row {
+        order: 3;
+        font-size: 11.5px;
+        gap: 6px;
+      }
+
+      .meta-strip {
+        font-size: 11px;
+      }
+
+      .meta-item {
+        padding: 2px 7px;
+      }
+
+      .sync-badge {
+        font-size: 10.5px;
+        padding: 1px 6px;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
+      }
+
+      .masthead-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .masthead-actions .btn {
+        height: 34px;
+        padding: 0 6px;
+        font-size: 12px;
+        gap: 4px;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .masthead-actions .btn svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      /* Hide desktop-oriented print/csv from crowded top bar? Keep accessible in 2nd slim row cleanly aligned */
+      #btnToggleExcursion {
+        grid-column: span 2;
+      }
+
+      .workspace {
+        padding-top: 10px;
+        padding-bottom: 32px;
+      }
+
+      /* Ultra-compact 2x2 KPI strip: ~76px total height, zero truncation */
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 10px;
+      }
+
+      .kpi-cell {
+        padding: 8px 10px;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .kpi-label {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .kpi-label span:last-child {
+        display: none;
+      }
+
+      .kpi-value {
         font-size: 18px;
       }
-      .kpi-cell {
-        padding: 11px 12px;
+
+      .kpi-unit {
+        font-size: 11px;
       }
-      .kpi-value {
-        font-size: 20px;
+
+      .kpi-hint {
+        display: none;
       }
-      .card-grid {
-        grid-template-columns: 1fr;
+
+      /* Wrapped Category Bar: all 7 categories visible at a glance, zero horizontal scrollbar or mid-char cut-off */
+      .cat-bar {
+        display: flex;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        border-bottom: 1px solid var(--border-default);
+        margin-bottom: -1px;
       }
+
+      .cat-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 12px;
+        gap: 5px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .cat-count {
+        font-size: 10.5px;
+        padding: 0 5px;
+      }
+
+      /* Slim Sticky Control Bar */
+      .control-panel {
+        top: 0;
+      }
+
+      /* Prevent excursion panel from locking 56% of mobile viewport when open */
+      .control-panel.exc-open-mobile {
+        position: static;
+      }
+
       .toolbar-row {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .search-box {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .search-input {
+        height: 38px;
+        padding: 0 36px 0 32px;
+        font-size: 14px; /* Prevents iOS auto-zoom on focus */
+      }
+
+      .search-shortcut {
+        display: none !important;
+      }
+
+      .control-group {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .select-wrap {
+        flex: 1 1 160px;
+        min-width: 0;
+        height: 34px;
+      }
+
+      .select-label {
+        padding: 0 7px;
+        font-size: 11px;
+      }
+
+      .select-input {
+        width: 100%;
+        min-width: 0;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+
+      #btnPinFilter {
+        height: 34px;
+        padding: 0 9px;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+
+      /* Mobile always uses dedicated full-width Card View (no 1080px horizontal table) */
+      .segmented-ctrl {
+        display: none;
+      }
+
+      .result-meta {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 0;
+        padding-top: 2px;
+        font-size: 11.5px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      /* Mobile Excursion Panel with built-in Close button */
+      .excursion-panel {
         padding: 10px 12px;
       }
+
+      .excursion-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .excursion-inputs {
+        gap: 8px;
+      }
+
+      .excursion-heading {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .btn-close-exc {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+        padding: 0 9px;
+        border: 1px solid var(--warn-border);
+        background: var(--bg-surface);
+        color: var(--warn-text);
+        font-size: 11.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        margin-left: auto;
+      }
+
+      .excursion-inputs .select-wrap {
+        flex: 1 1 100%;
+        height: 34px !important;
+      }
+
+      .excursion-stats {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .exc-stat-btn {
+        width: 100%;
+        justify-content: space-between;
+        height: 32px;
+      }
+
+      /* Zero-Overflow, Zero-Truncation Mobile Card Grid */
+      .data-shell {
+        margin-top: 10px;
+      }
+
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .card-group-header {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+
+      .drug-card {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .card-head {
+        padding: 10px 12px 8px;
+        gap: 8px;
+      }
+
+      .card-head > div {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .drug-name {
+        font-size: 14px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .card-body {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .card-section {
+        padding: 8px 10px;
+        min-width: 0;
+      }
+
+      .stab-badge {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
+      }
+
+      .cell-text {
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      /* Prevent clinical notes from being truncated on mobile cards */
+      .notes-clamp {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+      }
+
+      /* Mobile card footer: stack license cleanly above full-width equal buttons so license is NEVER cut off */
+      .card-foot {
+        padding: 9px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .card-license {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        word-break: break-all;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .card-foot-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .card-foot-btns .act-detail,
+      .card-foot-btns .act-link {
+        width: 100%;
+        height: 36px;
+        font-size: 12.5px;
+      }
+
+      /* Mobile Full-Screen Detail Drawer */
       .drawer {
         width: 100vw;
+        border-left: none;
+      }
+
+      .drawer-header {
+        padding: 12px 14px;
+      }
+
+      .drawer-title {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+
+      .drawer-body {
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .drawer-footer {
+        padding: 10px 14px;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .drawer-footer .btn {
+        width: 100%;
+        height: 40px;
+        flex: none;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        padding: 6px 10px;
+      }
+
+      /* Clean Mobile Footer */
+      .page-footer {
+        margin-top: 20px;
+        padding-top: 12px;
+        gap: 8px;
+        font-size: 11.5px;
+      }
+
+      .desktop-shortcut-tip {
+        display: none;
+      }
+
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        text-align: center;
       }
     }
 
@@ -1997,8 +2414,11 @@
         <div class="excursion-top">
           <div class="excursion-inputs">
             <span class="excursion-heading">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              離冰異常快速檢核（僅比對台灣仿單核准條件）
+              <span style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                離冰異常快速檢核（僅比對台灣仿單核准條件）
+              </span>
+              <button type="button" class="btn-close-exc" id="btnCloseExcursionMobile" aria-label="關閉離冰異常檢核">關閉 &times;</button>
             </span>
             <div class="num-field">
               <input type="number" id="excDuration" min="0" step="0.5" value="12" aria-label="離冰暴露時間" />
@@ -2034,7 +2454,7 @@
 
     <!-- Institutional Footer -->
     <footer class="page-footer">
-      <div>
+      <div class="desktop-shortcut-tip">
         <strong>使用提示：</strong>點擊任一藥品列可開啟右側詳細檢視抽屜。快捷鍵：<span class="kbd">/</span> 聚焦搜尋、<span class="kbd">Esc</span> 關閉抽屜或清除搜尋、<span class="kbd">↑</span> <span class="kbd">↓</span> 切換上一筆／下一筆藥品。
       </div>
       <div>
@@ -3071,11 +3491,25 @@
       return html;
     }
 
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    function isMobileViewport() {
+      return mobileQuery.matches;
+    }
+
+    function syncMobilePlaceholder() {
+      const input = document.getElementById('searchInput');
+      if (!input) return;
+      input.placeholder = isMobileViewport()
+        ? '搜尋藥碼、藥名、學名或關鍵字...'
+        : '搜尋藥碼、藥名、學名、許可證字號或臨床關鍵字（如 OZE01、胰島素、B肝、蛇毒、避光）...';
+    }
+
     function render() {
       renderKPIs();
       renderCategoryTabs();
       renderExcursionCounts();
       renderToolbarState();
+      syncMobilePlaceholder();
 
       const filtered = getFilteredDrugs(false, false);
       currentFiltered = sortDrugs(filtered);
@@ -3091,10 +3525,12 @@
           </div>
         `;
         document.getElementById('btnEmptyReset').addEventListener('click', resetAllFilters);
+        buildPrintArea();
         return;
       }
 
-      shell.innerHTML = state.view === 'table' ? renderTableView(currentFiltered) : renderCardView(currentFiltered);
+      const effectiveView = isMobileViewport() ? 'card' : state.view;
+      shell.innerHTML = effectiveView === 'table' ? renderTableView(currentFiltered) : renderCardView(currentFiltered);
       buildPrintArea();
     }
 
@@ -3455,13 +3891,32 @@
       document.getElementById('btnResetAll').addEventListener('click', resetAllFilters);
       document.getElementById('btnRefreshSheet').addEventListener('click', () => loadDatabase(true));
 
-      document.getElementById('btnToggleExcursion').addEventListener('click', () => {
-        state.excursionOpen = !state.excursionOpen;
+      function setExcursionOpen(open) {
+        state.excursionOpen = open;
         if (!state.excursionOpen) state.excFilter = null;
         document.getElementById('btnToggleExcursion').classList.toggle('active', state.excursionOpen);
-        document.getElementById('excursionPanel').classList.toggle('open', state.excursionOpen);
+        const panel = document.getElementById('excursionPanel');
+        panel.classList.toggle('open', state.excursionOpen);
+        document.querySelector('.control-panel').classList.toggle('exc-open-mobile', state.excursionOpen);
         render();
+        if (state.excursionOpen && isMobileViewport()) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      document.getElementById('btnToggleExcursion').addEventListener('click', () => {
+        setExcursionOpen(!state.excursionOpen);
       });
+
+      document.getElementById('btnCloseExcursionMobile').addEventListener('click', () => {
+        setExcursionOpen(false);
+      });
+
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', () => render());
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(() => render());
+      }
 
       document.getElementById('excDuration').addEventListener('input', e => {
         state.excDuration = e.target.value;
