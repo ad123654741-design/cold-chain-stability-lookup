@@ -674,113 +674,6 @@
       display: inline-block;
     }
 
-    /* ---------------- Cold-Chain Excursion Triage Panel ---------------- */
-    .excursion-panel {
-      display: none;
-      background: var(--warn-bg);
-      border-top: 2px solid var(--warn-border);
-      padding: 14px 16px;
-    }
-
-    .excursion-panel.open {
-      display: block;
-    }
-
-    .excursion-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .excursion-inputs {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .excursion-heading {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--warn-text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .num-field {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--warn-border);
-      background: var(--bg-surface);
-      height: 32px;
-    }
-
-    .num-field input {
-      width: 78px;
-      height: 100%;
-      border: none;
-      padding: 0 8px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--ink-primary);
-      text-align: right;
-    }
-
-    .num-field input:focus {
-      outline: none;
-    }
-
-    .num-field select {
-      height: 100%;
-      border: none;
-      border-left: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
-      padding: 0 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-
-    .excursion-stats {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .exc-stat-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 30px;
-      padding: 0 10px;
-      border: 1px solid var(--border-default);
-      background: var(--bg-surface);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .exc-stat-btn.pass { border-left: 3px solid var(--ok-border); color: var(--ok-text); }
-    .exc-stat-btn.check { border-left: 3px solid var(--warn-border); color: var(--warn-text); }
-    .exc-stat-btn.fail { border-left: 3px solid var(--danger-border); color: var(--danger-text); }
-
-    .exc-stat-btn.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      border-color: var(--ink-primary);
-    }
-
-    .excursion-disclaimer {
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: #78350F;
-    }
-
     /* ---------------- Main Data Container ---------------- */
     .data-shell {
       margin-top: 14px;
@@ -1079,34 +972,6 @@
       font-size: 11px;
       color: var(--ink-muted);
       line-height: 1.4;
-    }
-
-    /* Excursion Inline Verdict */
-    .exc-verdict {
-      margin-top: 6px;
-      padding: 4px 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-left: 3px solid;
-      line-height: 1.35;
-    }
-
-    .exc-verdict.pass {
-      background: var(--ok-bg);
-      border-left-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .exc-verdict.check {
-      background: var(--warn-bg);
-      border-left-color: var(--warn-border);
-      color: var(--warn-text);
-    }
-
-    .exc-verdict.fail {
-      background: var(--danger-bg);
-      border-left-color: var(--danger-border);
-      color: var(--danger-text);
     }
 
     /* Action Buttons inside Table */
@@ -1540,10 +1405,6 @@
       transform: translateY(0);
     }
 
-    .btn-close-exc {
-      display: none;
-    }
-
     /* ---------------- Responsive ---------------- */
     @media (max-width: 1024px) {
       .kpi-grid {
@@ -1619,15 +1480,15 @@
       .masthead-actions {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
       }
 
       .masthead-actions .btn {
         height: 34px;
-        padding: 0 6px;
+        padding: 0 8px;
         font-size: 12px;
-        gap: 4px;
+        gap: 5px;
         width: 100%;
         min-width: 0;
       }
@@ -1636,11 +1497,6 @@
         width: 13px;
         height: 13px;
         flex-shrink: 0;
-      }
-
-      /* Hide desktop-oriented print/csv from crowded top bar? Keep accessible in 2nd slim row cleanly aligned */
-      #btnToggleExcursion {
-        grid-column: span 2;
       }
 
       .workspace {
@@ -1709,11 +1565,6 @@
         top: 0;
       }
 
-      /* Prevent excursion panel from locking 56% of mobile viewport when open */
-      .control-panel.exc-open-mobile {
-        position: static;
-      }
-
       .toolbar-row {
         padding: 8px 10px;
         gap: 8px;
@@ -1780,63 +1631,6 @@
         padding-top: 2px;
         font-size: 11.5px;
         border-top: 1px solid var(--border-hairline);
-      }
-
-      /* Mobile Excursion Panel with built-in Close button */
-      .excursion-panel {
-        padding: 10px 12px;
-      }
-
-      .excursion-top {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .excursion-inputs {
-        gap: 8px;
-      }
-
-      .excursion-heading {
-        width: 100%;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-      }
-
-      .btn-close-exc {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 26px;
-        padding: 0 9px;
-        border: 1px solid var(--warn-border);
-        background: var(--bg-surface);
-        color: var(--warn-text);
-        font-size: 11.5px;
-        font-weight: 700;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        margin-left: auto;
-      }
-
-      .excursion-inputs .select-wrap {
-        flex: 1 1 100%;
-        height: 34px !important;
-      }
-
-      .excursion-stats {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 5px;
-      }
-
-      .exc-stat-btn {
-        width: 100%;
-        justify-content: space-between;
-        height: 32px;
       }
 
       /* Zero-Overflow, Zero-Truncation Mobile Card Grid */
@@ -2310,10 +2104,6 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
           <span>維護試算表 ↗</span>
         </a>
-        <button type="button" class="btn btn-warn" id="btnToggleExcursion" title="輸入冰箱異常離冰時數，快速篩檢受影響品項">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>離冰異常檢核</span>
-        </button>
         <button type="button" class="btn" id="btnPrint" title="列印目前篩選結果">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           <span>列印清單</span>
@@ -2408,45 +2198,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Cold-Chain Excursion Quick-Check Panel -->
-      <div class="excursion-panel" id="excursionPanel">
-        <div class="excursion-top">
-          <div class="excursion-inputs">
-            <span class="excursion-heading">
-              <span style="display: inline-flex; align-items: center; gap: 6px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                離冰異常快速檢核（僅比對台灣仿單核准條件）
-              </span>
-              <button type="button" class="btn-close-exc" id="btnCloseExcursionMobile" aria-label="關閉離冰異常檢核">關閉 &times;</button>
-            </span>
-            <div class="num-field">
-              <input type="number" id="excDuration" min="0" step="0.5" value="12" aria-label="離冰暴露時間" />
-              <select id="excUnit" aria-label="時間單位">
-                <option value="hr" selected>小時</option>
-                <option value="day">天</option>
-              </select>
-            </div>
-            <div class="select-wrap" style="height: 32px; border-color: var(--warn-border);">
-              <span class="select-label" style="font-size: 11.5px;">暴露溫度</span>
-              <select id="excTemp" class="select-input" style="font-size: 12.5px;">
-                <option value="25" selected>≤ 25°C（一般空調室溫）</option>
-                <option value="30">25–30°C（較高室溫）</option>
-                <option value="any">不限溫度（僅比對時數）</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="excursion-stats">
-            <button type="button" class="exc-stat-btn pass" data-exc-filter="pass">✓ 仿單容許內 (<span id="excPassCount">0</span>)</button>
-            <button type="button" class="exc-stat-btn check" data-exc-filter="check">△ 須核對限制 (<span id="excCheckCount">0</span>)</button>
-            <button type="button" class="exc-stat-btn fail" data-exc-filter="fail">✕ 超出／無仿單資料 (<span id="excFailCount">0</span>)</button>
-          </div>
-        </div>
-        <div class="excursion-disclaimer">
-          ※ 僅比對「台灣核准仿單明載之未開封室溫保存期限」作為第一線初篩；仿單外參考數據（如他院、原廠試驗、EMA／FDA 資料）不列入第一線容許範圍。實際異常處置仍須依完整溫度紀錄及院內冷鏈 SOP 判定。
-        </div>
-      </div>
     </section>
 
     <!-- Main Data Output -->
@@ -2488,11 +2239,9 @@
     </div>
 
     <div class="drawer-body">
-      <div id="drawerExcursionBanner"></div>
-
       <div class="info-block accent-brand">
         <div class="info-block-head">
-          <span>未開封室溫下保存期限（台灣仿單第一線依據）</span>
+          <span>未開封室溫下保存期限（台灣仿單）</span>
           <span id="drawerUnopenedMeta" style="font-family: var(--font-mono); font-size: 11.5px; color: var(--brand);"></span>
         </div>
         <div class="info-block-body" id="drawerUnopened"></div>
@@ -2656,11 +2405,6 @@
       view: localStorage.getItem('cc_view') || (window.innerWidth < 860 ? 'card' : 'table'),
       pinnedOnly: false,
       kpiFilter: 'all', // 'all' | 'hasUnopened' | 'hasOpened' | 'noReturn'
-      excursionOpen: false,
-      excDuration: 12,
-      excUnit: 'hr',
-      excTemp: '25',
-      excFilter: null, // 'pass' | 'check' | 'fail' | null
       pins: new Set(JSON.parse(localStorage.getItem('cc_pins') || '[]')),
       selectedId: null
     };
@@ -3040,35 +2784,6 @@
       return 'status-cold';
     }
 
-    function evaluateExcursion(item) {
-      const hrs = state.excUnit === 'day' ? (Number(state.excDuration) || 0) * 24 : (Number(state.excDuration) || 0);
-      const reqTemp = state.excTemp === 'any' ? null : Number(state.excTemp);
-
-      if (item.returnPolicy === 'rt-approved') {
-        return { status: 'pass', text: '✓ 台灣仿單本可室溫貯存 (≤30°C)' };
-      }
-      if (item.uHours === null) {
-        const extra = item.secondaryRef ? '（詳情頁另附仿單外參考，非第一線依據）' : '';
-        return { status: 'fail', text: `✕ 台灣仿單無核准室溫保存資料${extra}` };
-      }
-      if (reqTemp !== null && item.maxTemp !== null && reqTemp > item.maxTemp) {
-        return { status: 'fail', text: `✕ 溫度超限（仿單上限 ≤${item.maxTemp}°C）` };
-      }
-      if (hrs > item.uHours) {
-        const lim = item.uHours >= 72 ? `${item.uHours / 24} 天 (${item.uHours}h)` : `${item.uHours} 小時`;
-        return { status: 'fail', text: `✕ 超出仿單上限（最長 ${lim}）` };
-      }
-      if (item.code === 'PRA01' || item.code === 'NUC03') {
-        return { status: 'check', text: `△ 須維持未開封原盒避光（上限 ${item.uHours >= 72 ? item.uHours / 24 + ' 天' : item.uHours + ' 小時'}；拆盒更短）` };
-      }
-      if (item.returnPolicy === 'no-return') {
-        return { status: 'check', text: `△ 時數容許內，但禁放回冷藏（須於離冰起 ${item.uHours / 24} 天內用完）` };
-      }
-      const lim = item.uHours >= 72 && item.uHours % 24 === 0 ? `${item.uHours / 24} 天` : `${item.uHours} 小時`;
-      const retNote = item.returnPolicy === 'returnable' ? '，可放回冷藏累計' : '';
-      return { status: 'pass', text: `✓ 仿單容許內（上限 ${lim}${retNote}）` };
-    }
-
     function renderFlagsHtml(item) {
       const tags = [];
       if (item.returnPolicy === 'no-return') tags.push('<span class="tag tag-noreturn">禁放回冷藏</span>');
@@ -3141,16 +2856,12 @@
       return true;
     }
 
-    function getFilteredDrugs(ignoreCategory = false, ignoreExcFilter = false) {
+    function getFilteredDrugs(ignoreCategory = false) {
       return DRUGS.filter(item => {
         if (!ignoreCategory && state.category !== 'ALL' && item.category !== state.category) return false;
         if (state.pinnedOnly && !state.pins.has(item.code)) return false;
         if (!matchesKpi(item)) return false;
         if (!matchesSearch(item, state.search)) return false;
-        if (!ignoreExcFilter && state.excursionOpen && state.excFilter) {
-          const ev = evaluateExcursion(item);
-          if (ev.status !== state.excFilter) return false;
-        }
         return true;
       });
     }
@@ -3224,14 +2935,14 @@
       document.querySelectorAll('.kpi-cell').forEach(btn => {
         const k = btn.dataset.kpi;
         const active =
-          (k === 'all' && state.kpiFilter === 'all' && !state.pinnedOnly && state.category === 'ALL' && !state.excFilter) ||
+          (k === 'all' && state.kpiFilter === 'all' && !state.pinnedOnly && state.category === 'ALL') ||
           (k !== 'all' && state.kpiFilter === k);
         btn.classList.toggle('active', active);
       });
     }
 
     function renderCategoryTabs() {
-      const baseList = getFilteredDrugs(true, false);
+      const baseList = getFilteredDrugs(true);
       const cats = getCategoryList();
       const counts = { ALL: baseList.length };
       for (const c of cats) counts[c] = 0;
@@ -3249,25 +2960,6 @@
       }).join('');
     }
 
-    function renderExcursionCounts() {
-      if (!state.excursionOpen) return;
-      const base = getFilteredDrugs(false, true);
-      let pass = 0, check = 0, fail = 0;
-      for (const d of base) {
-        const s = evaluateExcursion(d).status;
-        if (s === 'pass') pass++;
-        else if (s === 'check') check++;
-        else fail++;
-      }
-      document.getElementById('excPassCount').textContent = pass;
-      document.getElementById('excCheckCount').textContent = check;
-      document.getElementById('excFailCount').textContent = fail;
-
-      document.querySelectorAll('.exc-stat-btn').forEach(btn => {
-        btn.classList.toggle('active', state.excFilter === btn.dataset.excFilter);
-      });
-    }
-
     function renderToolbarState() {
       document.getElementById('pinCount').textContent = state.pins.size;
       const pinBtn = document.getElementById('btnPinFilter');
@@ -3277,7 +2969,7 @@
       document.getElementById('viewTableBtn').classList.toggle('active', state.view === 'table');
       document.getElementById('viewCardBtn').classList.toggle('active', state.view === 'card');
 
-      const hasAnyFilter = state.search.trim() !== '' || state.category !== 'ALL' || state.kpiFilter !== 'all' || state.pinnedOnly || state.excFilter !== null;
+      const hasAnyFilter = state.search.trim() !== '' || state.category !== 'ALL' || state.kpiFilter !== 'all' || state.pinnedOnly;
       document.getElementById('btnResetAll').classList.toggle('visible', hasAnyFilter);
 
       const clearBtn = document.getElementById('btnClearSearch');
@@ -3362,10 +3054,6 @@
         const isPinned = state.pins.has(item.code);
         const isSelected = state.selectedId === item.id;
         const statusCls = getRowStatusClass(item);
-        const excHtml = state.excursionOpen ? (() => {
-          const ev = evaluateExcursion(item);
-          return `<div class="exc-verdict ${ev.status}">${escapeHtml(ev.text)}</div>`;
-        })() : '';
 
         const refHintHtml = item.secondaryRef
           ? `<div class="ref-inline-hint">另附仿單外補充參考（非第一線建議，點右側「詳細檢視」查閱）</div>`
@@ -3391,7 +3079,6 @@
             <td>
               ${renderStabilitySummaryBadge(item)}
               <div class="cell-text">${item.unopened ? highlightText(item.unopened, q) : '<span class="cell-empty">維持 2–8°C 冷藏（仿單未載明室溫保存）</span>'}</div>
-              ${excHtml}
             </td>
             <td>
               <div class="cell-text">${item.opened ? highlightText(item.opened, q) : '<span class="cell-empty">—</span>'}</div>
@@ -3438,10 +3125,6 @@
 
         const isPinned = state.pins.has(item.code);
         const statusCls = getRowStatusClass(item);
-        const excHtml = state.excursionOpen ? (() => {
-          const ev = evaluateExcursion(item);
-          return `<div class="exc-verdict ${ev.status}">${escapeHtml(ev.text)}</div>`;
-        })() : '';
         const refHintHtml = item.secondaryRef
           ? `<div class="ref-inline-hint">另附仿單外補充參考（非第一線建議，點「詳細檢視」查閱）</div>`
           : '';
@@ -3465,7 +3148,6 @@
                 <div class="card-sec-label">未開封室溫保存期限（台灣仿單）</div>
                 ${renderStabilitySummaryBadge(item)}
                 <div class="cell-text">${item.unopened ? highlightText(item.unopened, q) : '<span class="cell-empty">維持 2–8°C 冷藏（仿單未載明室溫保存）</span>'}</div>
-                ${excHtml}
               </div>
               ${item.opened ? `
               <div class="card-section">
@@ -3507,11 +3189,10 @@
     function render() {
       renderKPIs();
       renderCategoryTabs();
-      renderExcursionCounts();
       renderToolbarState();
       syncMobilePlaceholder();
 
-      const filtered = getFilteredDrugs(false, false);
+      const filtered = getFilteredDrugs(false);
       currentFiltered = sortDrugs(filtered);
       document.getElementById('visibleCount').textContent = currentFiltered.length;
 
@@ -3552,14 +3233,6 @@
       const pinBtn = document.getElementById('drawerPinBtn');
       pinBtn.textContent = isPinned ? '★' : '☆';
       pinBtn.style.color = isPinned ? 'var(--warn-border)' : '';
-
-      const excBanner = document.getElementById('drawerExcursionBanner');
-      if (state.excursionOpen) {
-        const ev = evaluateExcursion(item);
-        excBanner.innerHTML = `<div class="exc-verdict ${ev.status}" style="margin-top: 0; padding: 9px 12px; font-size: 12.5px;">離冰異常檢核結果（${state.excDuration} ${state.excUnit === 'day' ? '天' : '小時'}）：${escapeHtml(ev.text)}</div>`;
-      } else {
-        excBanner.innerHTML = '';
-      }
 
       const shortMeta = formatHoursShort(item.uHours, item);
       document.getElementById('drawerUnopenedMeta').textContent = shortMeta || '2–8°C 冷藏';
@@ -3644,7 +3317,6 @@
       state.category = 'ALL';
       state.kpiFilter = 'all';
       state.pinnedOnly = false;
-      state.excFilter = null;
       document.getElementById('searchInput').value = '';
       render();
     }
@@ -3674,10 +3346,6 @@
       if (state.kpiFilter === 'noReturn') filterParts.push('僅禁放回冷藏品項');
       if (state.pinnedOnly) filterParts.push('僅已釘選品項');
       if (state.search.trim()) filterParts.push(`搜尋「${state.search.trim()}」`);
-      if (state.excursionOpen) {
-        const tempStr = state.excTemp === 'any' ? '不限溫度' : `≤${state.excTemp}°C`;
-        filterParts.push(`離冰檢核：${state.excDuration}${state.excUnit === 'day' ? '天' : '小時'} (${tempStr})`);
-      }
 
       const showGroups = state.sort === 'cat_name' && state.category === 'ALL';
       const catCounts = {};
@@ -3730,11 +3398,6 @@
           unopenedHtml = `<span class="p-muted">${escapeHtml(uClean)}</span>`;
         } else {
           unopenedHtml = `<span class="p-muted">2–8°C 冷藏（未載明室溫）</span>`;
-        }
-
-        if (state.excursionOpen) {
-          const ev = evaluateExcursion(item);
-          unopenedHtml += `<div class="p-exc ${ev.status}">${escapeHtml(ev.text)}</div>`;
         }
 
         const oClean = compactText(item.opened);
@@ -3856,7 +3519,6 @@
           const k = btn.dataset.kpi;
           state.kpiFilter = k;
           state.pinnedOnly = false;
-          state.excFilter = null;
           if (k === 'all') state.category = 'ALL';
           render();
         });
@@ -3891,53 +3553,11 @@
       document.getElementById('btnResetAll').addEventListener('click', resetAllFilters);
       document.getElementById('btnRefreshSheet').addEventListener('click', () => loadDatabase(true));
 
-      function setExcursionOpen(open) {
-        state.excursionOpen = open;
-        if (!state.excursionOpen) state.excFilter = null;
-        document.getElementById('btnToggleExcursion').classList.toggle('active', state.excursionOpen);
-        const panel = document.getElementById('excursionPanel');
-        panel.classList.toggle('open', state.excursionOpen);
-        document.querySelector('.control-panel').classList.toggle('exc-open-mobile', state.excursionOpen);
-        render();
-        if (state.excursionOpen && isMobileViewport()) {
-          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-
-      document.getElementById('btnToggleExcursion').addEventListener('click', () => {
-        setExcursionOpen(!state.excursionOpen);
-      });
-
-      document.getElementById('btnCloseExcursionMobile').addEventListener('click', () => {
-        setExcursionOpen(false);
-      });
-
       if (mobileQuery.addEventListener) {
         mobileQuery.addEventListener('change', () => render());
       } else if (mobileQuery.addListener) {
         mobileQuery.addListener(() => render());
       }
-
-      document.getElementById('excDuration').addEventListener('input', e => {
-        state.excDuration = e.target.value;
-        render();
-      });
-      document.getElementById('excUnit').addEventListener('change', e => {
-        state.excUnit = e.target.value;
-        render();
-      });
-      document.getElementById('excTemp').addEventListener('change', e => {
-        state.excTemp = e.target.value;
-        render();
-      });
-
-      document.querySelectorAll('.exc-stat-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const f = btn.dataset.excFilter;
-          state.excFilter = state.excFilter === f ? null : f;
-          render();
-        });
-      });
 
       document.getElementById('btnPrint').addEventListener('click', () => {
         buildPrintArea();
