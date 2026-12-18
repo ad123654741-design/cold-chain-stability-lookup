@@ -14,10 +14,10 @@
        high-contrast typography, hospital pharmacy ergonomics.
        ========================================================================== */
     :root {
-      --bg-canvas: #F1F4F8;
+      --bg-canvas: #E6EDF3;
       --bg-surface: #FFFFFF;
       --bg-subtle: #F8FAFC;
-      --bg-muted: #EEF2F6;
+      --bg-muted: #E9EFF5;
 
       --border-strong: #94A3B8;
       --border-default: #CBD5E1;
@@ -352,7 +352,7 @@
     }
 
     .kpi-cell.active {
-      background: var(--brand-soft);
+      background: #E0F2FE;
     }
 
     .kpi-cell.active::after {
@@ -414,7 +414,7 @@
     /* ---------------- Category Segmented Bar ---------------- */
     .cat-bar {
       display: flex;
-      background: var(--bg-surface);
+      background: #F1F5F9;
       border: 1px solid var(--border-default);
       border-bottom: none;
       overflow-x: auto;
@@ -426,26 +426,26 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border: none;
-      border-right: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
+      border-right: 1px solid var(--border-default);
+      background: #F1F5F9;
       color: var(--ink-secondary);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     .cat-tab:hover {
-      background: var(--bg-subtle);
+      background: #E2E8F0;
       color: var(--ink-primary);
     }
 
     .cat-tab.active {
-      background: var(--brand-soft);
-      color: var(--brand);
+      background: var(--brand);
+      color: #FFFFFF;
       font-weight: 700;
     }
 
@@ -454,9 +454,9 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      top: 0;
       height: 3px;
-      background: var(--brand);
+      background: #38BDF8;
     }
 
     .cat-count {
@@ -464,36 +464,39 @@
       font-size: 11.5px;
       font-variant-numeric: tabular-nums;
       padding: 1px 6px;
-      background: var(--bg-muted);
+      background: #FFFFFF;
+      border: 1px solid var(--border-default);
       color: var(--ink-secondary);
     }
 
     .cat-tab.active .cat-count {
-      background: var(--brand);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #E0F2FE;
     }
 
-    /* ---------------- Sticky Control Panel ---------------- */
+    /* ---------------- Sticky Search Command Band (Primary Visual Anchor) ---------------- */
     .control-panel {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      background: var(--brand);
+      border: 1px solid #08334C;
+      border-top: 2px solid #08334C;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.16);
     }
 
     .toolbar-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
+      gap: 12px;
+      padding: 13px 16px;
       flex-wrap: wrap;
     }
 
     .search-box {
       position: relative;
-      flex: 1 1 320px;
+      flex: 1 1 340px;
       min-width: 240px;
       display: flex;
       align-items: center;
@@ -501,8 +504,8 @@
 
     .search-icon {
       position: absolute;
-      left: 11px;
-      color: var(--ink-muted);
+      left: 13px;
+      color: var(--brand);
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -510,23 +513,27 @@
 
     .search-input {
       width: 100%;
-      height: 36px;
-      padding: 0 72px 0 34px;
-      border: 1px solid var(--border-default);
-      background: var(--bg-subtle);
+      height: 40px;
+      padding: 0 72px 0 38px;
+      border: 1px solid #7DD3FC;
+      border-left: 4px solid #38BDF8;
+      background: #FFFFFF;
       color: var(--ink-primary);
-      font-size: 13.5px;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
     }
 
     .search-input:focus {
       outline: none;
-      border-color: var(--brand);
-      background: var(--bg-surface);
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+      background: #FFFFFF;
     }
 
     .search-input::placeholder {
-      color: var(--ink-faint);
+      color: #64748B;
+      font-weight: 400;
     }
 
     .search-shortcut {
@@ -534,9 +541,10 @@
       right: 10px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
-      border: 1px solid var(--border-default);
-      background: var(--bg-surface);
+      font-weight: 700;
+      color: var(--brand);
+      border: 1px solid #7DD3FC;
+      background: #E0F2FE;
       padding: 1px 6px;
       pointer-events: none;
     }
@@ -547,13 +555,14 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border: 1px solid var(--border-default);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
+      background: #F1F5F9;
+      color: var(--ink-primary);
       cursor: pointer;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 700;
       line-height: 1;
     }
 
@@ -562,7 +571,7 @@
     }
 
     .search-clear:hover {
-      background: var(--bg-muted);
+      background: #E2E8F0;
       color: var(--ink-primary);
     }
 
@@ -573,45 +582,68 @@
       flex-wrap: wrap;
     }
 
-    .select-wrap {
+    .control-panel .select-wrap {
       display: inline-flex;
       align-items: center;
-      border: 1px solid var(--border-default);
-      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.10);
       height: 36px;
     }
 
-    .select-label {
+    .control-panel .select-label {
       padding: 0 10px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--bg-subtle);
+      color: #BAE6FD;
+      background: rgba(8, 47, 73, 0.45);
       height: 100%;
       display: inline-flex;
       align-items: center;
-      border-right: 1px solid var(--border-hairline);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
       white-space: nowrap;
     }
 
-    .select-input {
+    .control-panel .select-input {
       height: 100%;
       border: none;
       background: transparent;
       padding: 0 10px;
-      color: var(--ink-primary);
+      color: #FFFFFF;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .select-input:focus {
+    .control-panel .select-input option {
+      color: var(--ink-primary);
+      background: #FFFFFF;
+    }
+
+    .control-panel .select-input:focus {
       outline: none;
+    }
+
+    .control-panel #btnPinFilter {
+      border-color: rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+
+    .control-panel #btnPinFilter:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.50);
+    }
+
+    .control-panel #btnPinFilter.btn-primary {
+      background: #F59E0B;
+      border-color: #F59E0B;
+      color: #0F172A;
+      font-weight: 700;
     }
 
     .segmented-ctrl {
       display: inline-flex;
-      border: 1px solid var(--border-default);
+      border: 1px solid rgba(255, 255, 255, 0.30);
       height: 36px;
     }
 
@@ -621,11 +653,11 @@
       gap: 5px;
       padding: 0 12px;
       border: none;
-      border-right: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E0F2FE;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -634,12 +666,14 @@
     }
 
     .seg-btn:hover {
-      background: var(--bg-subtle);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
     }
 
     .seg-btn.active {
-      background: var(--ink-primary);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--brand);
+      font-weight: 700;
     }
 
     .result-meta {
@@ -647,23 +681,23 @@
       align-items: center;
       gap: 10px;
       font-size: 12.5px;
-      color: var(--ink-muted);
+      color: #BAE6FD;
       white-space: nowrap;
       padding-left: 4px;
     }
 
     .result-count strong {
       font-family: var(--font-mono);
-      color: var(--ink-primary);
-      font-size: 13.5px;
+      color: #FFFFFF;
+      font-size: 14px;
     }
 
     .reset-link {
       border: none;
       background: none;
-      color: var(--danger-text);
+      color: #FDE68A;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       padding: 2px 4px;
       text-decoration: underline;
@@ -694,13 +728,13 @@
     }
 
     .drug-table thead th {
-      background: var(--bg-subtle);
-      border-bottom: 2px solid var(--border-ink);
+      background: #E2EBF3;
+      border-bottom: 2px solid var(--brand);
       padding: 10px 12px;
       text-align: left;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-secondary);
+      color: var(--ink-primary);
       letter-spacing: 0.02em;
       vertical-align: middle;
       user-select: none;
@@ -711,8 +745,8 @@
     }
 
     .drug-table thead th.sortable:hover {
-      background: var(--bg-muted);
-      color: var(--ink-primary);
+      background: #D5E3F0;
+      color: var(--brand);
     }
 
     .th-inner {
@@ -742,9 +776,10 @@
 
     /* Category Group Divider Row */
     tr.group-row td {
-      background: #EBF1F6;
+      background: #DCE7F2;
       border-top: 1px solid var(--border-default);
       border-bottom: 1px solid var(--border-default);
+      border-left: 4px solid var(--brand);
       padding: 7px 14px;
       font-size: 12.5px;
       font-weight: 700;
@@ -1566,7 +1601,7 @@
       }
 
       .toolbar-row {
-        padding: 8px 10px;
+        padding: 10px 10px;
         gap: 8px;
       }
 
@@ -1576,8 +1611,8 @@
       }
 
       .search-input {
-        height: 38px;
-        padding: 0 36px 0 32px;
+        height: 40px;
+        padding: 0 36px 0 36px;
         font-size: 14px; /* Prevents iOS auto-zoom on focus */
       }
 
@@ -1594,25 +1629,25 @@
         flex-wrap: wrap;
       }
 
-      .select-wrap {
+      .control-panel .select-wrap {
         flex: 1 1 160px;
         min-width: 0;
         height: 34px;
       }
 
-      .select-label {
+      .control-panel .select-label {
         padding: 0 7px;
         font-size: 11px;
       }
 
-      .select-input {
+      .control-panel .select-input {
         width: 100%;
         min-width: 0;
         padding: 0 6px;
         font-size: 12px;
       }
 
-      #btnPinFilter {
+      .control-panel #btnPinFilter {
         height: 34px;
         padding: 0 9px;
         font-size: 12px;
@@ -1628,9 +1663,9 @@
         width: 100%;
         justify-content: space-between;
         padding-left: 0;
-        padding-top: 2px;
+        padding-top: 6px;
         font-size: 11.5px;
-        border-top: 1px solid var(--border-hairline);
+        border-top: 1px solid rgba(255, 255, 255, 0.20);
       }
 
       /* Zero-Overflow, Zero-Truncation Mobile Card Grid */
