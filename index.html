@@ -317,7 +317,7 @@
     /* ---------------- Main Workspace ---------------- */
     .workspace {
       padding-top: 20px;
-      padding-bottom: 48px;
+      padding-bottom: 76px;
     }
 
     /* ---------------- KPI Summary Strip ---------------- */
@@ -1420,7 +1420,7 @@
     /* ---------------- Toast Notification ---------------- */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 74px;
       right: 24px;
       z-index: 100;
       background: var(--ink-primary);
@@ -1438,6 +1438,89 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ---------------- Bottom Floating Action Dock (Swiss 0px Geometry) ---------------- */
+    .fab-dock {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: stretch;
+      background: var(--brand);
+      border: 1px solid #08334C;
+      border-top: 2px solid #38BDF8;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .fab-dock.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .fab-dock.drawer-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .fab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.20);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease;
+    }
+
+    .fab-btn:last-child {
+      border-right: none;
+    }
+
+    .fab-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .fab-btn:active {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .fab-btn:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: -2px;
+    }
+
+    .fab-btn-reset {
+      display: none;
+      color: #FDE68A;
+    }
+
+    .fab-btn-reset.visible {
+      display: inline-flex;
+    }
+
+    .fab-btn-top {
+      background: #08334C;
+      color: #E0F2FE;
+    }
+
+    .fab-btn-top:hover {
+      background: #075985;
+      color: #FFFFFF;
     }
 
     /* ---------------- Responsive ---------------- */
@@ -1536,7 +1619,7 @@
 
       .workspace {
         padding-top: 10px;
-        padding-bottom: 32px;
+        padding-bottom: 76px;
       }
 
       /* Ultra-compact 2x2 KPI strip: ~76px total height, zero truncation */
@@ -1818,8 +1901,20 @@
       .toast {
         left: 12px;
         right: 12px;
-        bottom: 14px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
         text-align: center;
+      }
+
+      .fab-dock {
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px);
+      }
+
+      .fab-btn {
+        height: 44px;
+        padding: 0 12px;
+        font-size: 12.5px;
       }
     }
 
@@ -1850,6 +1945,7 @@
       .workspace,
       .drawer,
       .drawer-backdrop,
+      .fab-dock,
       .toast {
         display: none !important;
       }
@@ -2327,6 +2423,22 @@
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Bottom Floating Quick-Action Dock (Auto-shows on scroll) -->
+  <div class="fab-dock" id="fabDock" role="region" aria-label="快速返回與修改搜尋">
+    <button type="button" class="fab-btn" id="fabFocusSearch" title="回到頂端並聚焦搜尋框（快捷鍵 /）">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>快速搜尋</span>
+    </button>
+    <button type="button" class="fab-btn fab-btn-reset" id="fabResetFilter" title="清除所有搜尋與分類篩選並回到頂端">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      <span>重設篩選</span>
+    </button>
+    <button type="button" class="fab-btn fab-btn-top" id="fabScrollTop" title="回到頁面頂端修改分類或條件">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>
+      <span>回到頂端</span>
+    </button>
+  </div>
 
   <!-- Dedicated A4 Landscape Print Container -->
   <section id="printArea" aria-hidden="true"></section>
@@ -3006,6 +3118,8 @@
 
       const hasAnyFilter = state.search.trim() !== '' || state.category !== 'ALL' || state.kpiFilter !== 'all' || state.pinnedOnly;
       document.getElementById('btnResetAll').classList.toggle('visible', hasAnyFilter);
+      const fabReset = document.getElementById('fabResetFilter');
+      if (fabReset) fabReset.classList.toggle('visible', hasAnyFilter);
 
       const clearBtn = document.getElementById('btnClearSearch');
       const shortcut = document.getElementById('searchShortcut');
@@ -3303,6 +3417,8 @@
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.add('open');
       drawer.setAttribute('aria-hidden', 'false');
+      const fab = document.getElementById('fabDock');
+      if (fab) fab.classList.add('drawer-hidden');
     }
 
     function closeDrawer() {
@@ -3311,6 +3427,8 @@
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.remove('open');
       drawer.setAttribute('aria-hidden', 'true');
+      const fab = document.getElementById('fabDock');
+      if (fab) fab.classList.remove('drawer-hidden');
       document.querySelectorAll('tr.drug-row.selected').forEach(r => r.classList.remove('selected'));
     }
 
@@ -3665,10 +3783,41 @@
         copyText(lines, '已複製藥品冷鏈摘要');
       });
 
+      // Bottom Floating Action Dock (auto-reveal on scroll)
+      const fabDock = document.getElementById('fabDock');
+      function updateFabVisibility() {
+        if (!fabDock) return;
+        const scrolled = (window.scrollY || document.documentElement.scrollTop || 0) >= 220;
+        fabDock.classList.toggle('visible', scrolled);
+      }
+      window.addEventListener('scroll', updateFabVisibility, { passive: true });
+      updateFabVisibility();
+
+      document.getElementById('fabScrollTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('fabFocusSearch').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => {
+          searchInput.focus({ preventScroll: true });
+          searchInput.select();
+        }, 120);
+      });
+
+      document.getElementById('fabResetFilter').addEventListener('click', () => {
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('已重設全部篩選條件');
+      });
+
       document.addEventListener('keydown', e => {
         const activeTag = document.activeElement?.tagName;
         if (e.key === '/' && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
           e.preventDefault();
+          if ((window.scrollY || 0) > 260) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
           searchInput.focus();
           searchInput.select();
           return;
